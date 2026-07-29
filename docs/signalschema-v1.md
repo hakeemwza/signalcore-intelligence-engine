@@ -10,7 +10,7 @@ Signals are the fundamental building blocks from which insights, predictions, re
 
 Signals do not represent raw data. They represent interpreted evidence.
 
-⸻
+
 
 Design Principles
 
@@ -24,7 +24,7 @@ Every signal must:
 * Be explainable to a human.
 * Be reusable by any intelligence engine.
 
-⸻
+
 
 Signal Lifecycle
 
@@ -48,7 +48,7 @@ Storage
       ▼
 Consumption
 
-⸻
+
 
 Signal Sources (Version 1)
 
@@ -70,7 +70,7 @@ Future versions may include:
 * Internal recruiting metrics
 * Sales activity
 
-⸻
+
 
 Core Philosophy
 
@@ -80,7 +80,7 @@ The platform collects signals.
 
 Raw information becomes valuable only after it has been transformed into structured, explainable intelligence.
 
-⸻
+
 
 Why Signals Exist
 
@@ -94,7 +94,6 @@ Signals exist to answer questions such as:
 * What action should be taken?
 * How confident is the system?
 
-⸻
 
 One thing I’d add that most AI products don’t
 
@@ -112,18 +111,5 @@ For example:
 
 A signal is interpreted evidence from which those things can be created.
 
-⸻
 
-I also want to make one architectural change before we go any further.
-
-Let’s stop calling this document Signal Schema.
-
-I’d rename it to:
-
-Signal Object Specification (SOS) v1
-
-Why?
-
-Because this document is defining the core object of your entire platform, not just a JSON schema. The JSON schema will eventually be generated from this specification, but the specification itself is the canonical definition of what a Signal is.
-
-That small distinction will make the architecture much cleaner as Signal Intelligence grows.
+I  will make the architecture much cleaner as Signal Intelligence grows.
