@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "intelligence-object.schema.json",
+  "title": "Signal Intelligence Object",
+  "description": "Canonical intelligence object assembled by the Orchestrator from all specialist agent outputs.",
+  "type": "object",
+
+  "required": [
+    "intelligence_id",
+    "version",
+    "signal",
+    "classification",
+    "buyer_intent",
+    "trend",
+    "competitor",
+    "recommendations",
+    "metadata"
+  ],
+
+  "properties": {
+
+    "intelligence_id": {
+      "type": "string"
+    },
+
+    "version": {
+      "type": "string"
+    },
+
+    "signal": {
+      "$ref": "signal.schema.json"
+    },
+
+    "classification": {
+      "$ref": "classification.schema.json"
+    },
+
+    "buyer_intent": {
+      "$ref": "buyer-intent.schema.json"
+    },
+
+    "trend": {
+      "$ref": "trend.schema.json"
+    },
+
+    "competitor": {
+      "$ref": "competitor.schema.json"
+    },
+
+    "recommendations": {
+      "$ref": "recommendation.schema.json"
+    },
+
+    "market_summary": {
+      "$ref": "market-summary.schema.json"
+    },
+
+    "newsletter": {
+      "$ref": "newsletter.schema.json"
+    },
+
+    "executive_brief": {
+      "$ref": "executive-brief.schema.json"
+    },
+
+    "metadata": {
+
+      "type": "object",
+
+      "required": [
+        "status",
+        "overall_confidence",
+        "created_at"
+      ],
+
+      "properties": {
+
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "processing",
+            "completed",
+            "failed",
+            "archived"
+          ]
+        },
+
+        "overall_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+
+        "pipeline_version": {
+          "type": "string"
+        },
+
+        "workflow": {
+          "type": "string"
+        },
+
+        "orchestrator_version": {
+          "type": "string"
+        },
+
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+
+      }
+
+    },
+
+    "audit": {
+
+      "type": "object",
+
+      "properties": {
+
+        "executed_agents": {
+
+          "type": "array",
+
+          "items": {
+            "type": "string"
+          }
+
+        },
+
+        "execution_order": {
+
+          "type": "array",
+
+          "items": {
+            "type": "string"
+          }
+
+        },
+
+        "validation_passed": {
+          "type": "boolean"
+        },
+
+        "human_review_required": {
+          "type": "boolean"
+        },
+
+        "human_review_completed": {
+          "type": "boolean"
+        }
+
+      }
+
+    }
+
+  }
+
+}
