@@ -1,0 +1,3 @@
+The Intelligence Engine is the core analytical system responsible for transforming raw information into actionable business intelligence.
+It orchestrates the complete intelligence lifecycle by detecting signals, extracting meaning, classifying observations, evaluating evidence, identifying relationships, generating insights, and producing structured outputs that support strategic decision-making.
+Rather than generating opinions, the Intelligence Engine synthesizes evidence into explainable intelligence.
