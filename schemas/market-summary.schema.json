@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "market-summary.schema.json",
+  "title": "Market Summary",
+  "description": "Structured market intelligence summary produced by the Market Summary Agent.",
+  "type": "object",
+
+  "required": [
+    "report_id",
+    "reporting_period",
+    "executive_summary",
+    "market_outlook",
+    "confidence"
+  ],
+
+  "properties": {
+
+    "report_id": {
+      "type": "string"
+    },
+
+    "reporting_period": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+
+    "executive_summary": {
+      "type": "string"
+    },
+
+    "market_overview": {
+      "type": "string"
+    },
+
+    "market_activity": {
+      "type": "string",
+      "enum": [
+        "growing",
+        "stable",
+        "declining",
+        "volatile"
+      ]
+    },
+
+    "major_trends": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "buyer_behavior": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "technology_changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "operational_challenges": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "competitive_highlights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "strategic_opportunities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "strategic_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "market_outlook": {
+      "type": "string",
+      "enum": [
+        "improving",
+        "stable",
+        "uncertain",
+        "declining",
+        "rapidly_changing"
+      ]
+    },
+
+    "supporting_trend_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_signal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "agent_version": {
+      "type": "string"
+    }
+
+  }
+}
