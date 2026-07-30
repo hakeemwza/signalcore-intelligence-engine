@@ -1,0 +1,3 @@
+The Signal Taxonomy is the universal classification framework that organizes and standardizes how the platform interprets the external world.
+It provides a controlled vocabulary for categorizing business events, operational challenges, buyer behaviors, market movements, technologies, competitors, industries, and emerging trends.
+By enforcing consistent classifications across all data sources, the taxonomy enables scalable intelligence, accurate aggregation, meaningful comparisons, and reliable decision-making.
