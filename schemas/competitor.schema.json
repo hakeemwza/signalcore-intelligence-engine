@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "competitor.schema.json",
+  "title": "Competitive Intelligence",
+  "description": "Structured output produced by the Competitor Analysis Agent.",
+  "type": "object",
+
+  "required": [
+    "competitors",
+    "market_position",
+    "confidence"
+  ],
+
+  "properties": {
+
+    "competitors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "industry": {
+            "type": "string"
+          }
+        }
+      }
+    },
+
+    "market_position": {
+      "type": "string",
+      "enum": [
+        "leader",
+        "challenger",
+        "emerging",
+        "niche",
+        "unknown"
+      ]
+    },
+
+    "competitive_strengths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "competitive_weaknesses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "feature_comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "feature": {
+            "type": "string"
+          },
+          "comparison": {
+            "type": "string"
+          },
+          "winner": {
+            "type": "string"
+          }
+        }
+      }
+    },
+
+    "switching_indicators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "switching_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "pricing_mentions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "customer_sentiment": {
+      "type": "string",
+      "enum": [
+        "very_positive",
+        "positive",
+        "neutral",
+        "negative",
+        "very_negative"
+      ]
+    },
+
+    "market_opportunities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "competitive_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_signal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "reasoning_summary": {
+      "type": "string"
+    },
+
+    "analysis_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "agent_version": {
+      "type": "string"
+    }
+
+  }
+}
