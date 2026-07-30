@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "buyer-intent.schema.json",
+  "title": "Buyer Intent Assessment",
+  "description": "Structured output produced by the Buyer Intent Agent.",
+  "type": "object",
+
+  "required": [
+    "buying_stage",
+    "intent_score",
+    "confidence"
+  ],
+
+  "properties": {
+
+    "buying_stage": {
+      "type": "string",
+      "enum": [
+        "no_intent",
+        "awareness",
+        "research",
+        "evaluation",
+        "purchase",
+        "expansion",
+        "switching"
+      ]
+    },
+
+    "intent_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "decision_drivers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "purchase_barriers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "opportunity_level": {
+      "type": "string",
+      "enum": [
+        "none",
+        "monitor",
+        "future",
+        "near_term",
+        "immediate"
+      ]
+    },
+
+    "urgency_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+
+    "estimated_purchase_probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "organization_readiness": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+
+    "switching_indicators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "observed_products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "observed_vendors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "timeline_indicators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "reasoning_summary": {
+      "type": "string"
+    },
+
+    "assessment_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "agent_version": {
+      "type": "string"
+    }
+
+  }
+}
