@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trend.schema.json",
+  "title": "Trend Intelligence",
+  "description": "Structured output produced by the Trend Analysis Agent.",
+  "type": "object",
+
+  "required": [
+    "trend_id",
+    "trend_name",
+    "classification",
+    "strength",
+    "confidence"
+  ],
+
+  "properties": {
+
+    "trend_id": {
+      "type": "string"
+    },
+
+    "trend_name": {
+      "type": "string"
+    },
+
+    "classification": {
+      "type": "string",
+      "enum": [
+        "emerging",
+        "growing",
+        "stable",
+        "declining",
+        "seasonal",
+        "recurring",
+        "anomalous"
+      ]
+    },
+
+    "category": {
+      "type": "string",
+      "enum": [
+        "market",
+        "technology",
+        "buyer",
+        "competitive",
+        "operational",
+        "financial",
+        "regulatory",
+        "product",
+        "workforce"
+      ]
+    },
+
+    "strength": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+
+    "velocity": {
+      "type": "number",
+      "minimum": 0
+    },
+
+    "growth_rate": {
+      "type": "number"
+    },
+
+    "signal_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+
+    "time_window": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+
+    "industries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "vendors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "business_impact": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_signal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "reasoning_summary": {
+      "type": "string"
+    },
+
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "analysis_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "agent_version": {
+      "type": "string"
+    }
+
+  }
+}
