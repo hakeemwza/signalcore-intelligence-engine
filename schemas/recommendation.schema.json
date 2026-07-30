@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recommendation.schema.json",
+  "title": "Recommendation",
+  "description": "Structured recommendations produced by the Recommendation Engine.",
+  "type": "object",
+
+  "required": [
+    "recommendations",
+    "confidence"
+  ],
+
+  "properties": {
+
+    "recommendations": {
+      "type": "array",
+      "items": {
+
+        "type": "object",
+
+        "required": [
+          "title",
+          "priority",
+          "objective"
+        ],
+
+        "properties": {
+
+          "recommendation_id": {
+            "type": "string"
+          },
+
+          "title": {
+            "type": "string"
+          },
+
+          "objective": {
+            "type": "string"
+          },
+
+          "description": {
+            "type": "string"
+          },
+
+          "category": {
+            "type": "string",
+            "enum": [
+              "sales",
+              "marketing",
+              "product",
+              "operations",
+              "customer_success",
+              "recruiting",
+              "technology",
+              "research",
+              "strategy"
+            ]
+          },
+
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "monitor",
+              "planned",
+              "soon",
+              "immediate"
+            ]
+          },
+
+          "expected_business_impact": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "transformational"
+            ]
+          },
+
+          "estimated_effort": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+
+          "estimated_timeframe": {
+            "type": "string"
+          },
+
+          "success_metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+
+          "risks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+
+          "supporting_signal_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+
+          "supporting_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+
+          "reasoning_summary": {
+            "type": "string"
+          },
+
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+
+        }
+
+      }
+
+    },
+
+    "overall_priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+
+    "overall_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "analysis_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "agent_version": {
+      "type": "string"
+    }
+
+  }
+}
