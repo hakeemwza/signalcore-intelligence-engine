@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "executive-brief.schema.json",
+  "title": "Executive Brief",
+  "description": "Strategic executive briefing produced by the Executive Brief Agent.",
+  "type": "object",
+
+  "required": [
+    "brief_id",
+    "executive_summary",
+    "top_priorities",
+    "confidence"
+  ],
+
+  "properties": {
+
+    "brief_id": {
+      "type": "string"
+    },
+
+    "reporting_period": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+
+    "executive_summary": {
+      "type": "string"
+    },
+
+    "critical_developments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "top_priorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "priority",
+          "business_impact"
+        ],
+        "properties": {
+
+          "priority": {
+            "type": "string"
+          },
+
+          "business_impact": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+
+          "recommended_action": {
+            "type": "string"
+          },
+
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+
+        }
+      }
+    },
+
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "market_outlook": {
+      "type": "string",
+      "enum": [
+        "improving",
+        "stable",
+        "uncertain",
+        "declining",
+        "rapidly_changing"
+      ]
+    },
+
+    "recommended_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "executive_dashboard": {
+      "type": "object",
+      "properties": {
+
+        "signal_volume": {
+          "type": "integer"
+        },
+
+        "high_priority_signals": {
+          "type": "integer"
+        },
+
+        "active_trends": {
+          "type": "integer"
+        },
+
+        "high_intent_buyers": {
+          "type": "integer"
+        },
+
+        "competitive_events": {
+          "type": "integer"
+        },
+
+        "recommendations": {
+          "type": "integer"
+        }
+
+      }
+    },
+
+    "supporting_reports": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "agent_version": {
+      "type": "string"
+    }
+
+  }
+}
