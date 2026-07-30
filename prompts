@@ -4,13 +4,13 @@ Transforms one Reddit post into one validated Signal object.
 
 Responsibilities:
 
-* Detect pain points
-* Detect buyer intent
-* Detect operational issues
-* Extract products mentioned
-* Extract competitors
-* Classify the signal
-* Score urgency
-* Score confidence
-* Generate structured JSON
-* Never invent facts
+Detect pain points
+Detect buyer intent
+Detect operational issues
+Extract products mentioned
+Extract competitors
+Classify the signal
+Score urgency
+Score confidence
+Generate structured JSON
+Never invent facts
