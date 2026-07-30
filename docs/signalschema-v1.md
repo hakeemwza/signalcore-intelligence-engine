@@ -1,6 +1,6 @@
 What is a Signal?
 
-Definition
+
 
 A Signal is the smallest unit of intelligence within the Signal Intelligence platform.
 
