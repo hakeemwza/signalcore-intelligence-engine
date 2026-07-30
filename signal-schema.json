@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signal",
+  "description": "Canonical Signal Intelligence object.",
+  "type": "object",
+
+  "required": [
+    "signal_id",
+    "source",
+    "timestamp",
+    "signal_type",
+    "title",
+    "summary",
+    "confidence",
+    "priority"
+  ],
+
+  "properties": {
+
+    "signal_id": {
+      "type": "string"
+    },
+
+    "source": {
+      "type": "string"
+    },
+
+    "source_url": {
+      "type": "string"
+    },
+
+    "timestamp": {
+      "type": "string"
+    },
+
+    "signal_type": {
+      "type": "string"
+    },
+
+    "title": {
+      "type": "string"
+    },
+
+    "summary": {
+      "type": "string"
+    },
+
+    "industry": {
+      "type": "string"
+    },
+
+    "company_size": {
+      "type": "string"
+    },
+
+    "buyer_intent": {
+      "type": "string"
+    },
+
+    "pain_category": {
+      "type": "string"
+    },
+
+    "pain_score": {
+      "type": "number"
+    },
+
+    "urgency_score": {
+      "type": "number"
+    },
+
+    "sentiment": {
+      "type": "string"
+    },
+
+    "confidence": {
+      "type": "number"
+    },
+
+    "priority": {
+      "type": "string"
+    },
+
+    "entities": {
+      "type": "array"
+    },
+
+    "recommendations": {
+      "type": "array"
+    },
+
+    "tags": {
+      "type": "array"
+    }
+
+  }
+}
