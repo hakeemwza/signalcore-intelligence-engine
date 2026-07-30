@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "signal.schema.json",
+  "title": "Signal",
+  "description": "Canonical representation of a validated intelligence signal.",
+  "type": "object",
+
+  "required": [
+    "signal_id",
+    "source",
+    "content",
+    "metadata",
+    "timestamps",
+    "status"
+  ],
+
+  "properties": {
+
+    "signal_id": {
+      "type": "string",
+      "description": "Unique identifier for the signal."
+    },
+
+    "source": {
+      "type": "object",
+
+      "required": [
+        "platform",
+        "url"
+      ],
+
+      "properties": {
+
+        "platform": {
+          "type": "string"
+        },
+
+        "subreddit": {
+          "type": "string"
+        },
+
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+
+        "author": {
+          "type": "string"
+        }
+
+      }
+    },
+
+    "content": {
+
+      "type": "object",
+
+      "required": [
+        "title",
+        "body"
+      ],
+
+      "properties": {
+
+        "title": {
+          "type": "string"
+        },
+
+        "body": {
+          "type": "string"
+        }
+
+      }
+
+    },
+
+    "metadata": {
+
+      "type": "object",
+
+      "properties": {
+
+        "score": {
+          "type": "integer"
+        },
+
+        "comments": {
+          "type": "integer"
+        },
+
+        "language": {
+          "type": "string"
+        },
+
+        "industry": {
+          "type": "string"
+        },
+
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+
+      }
+
+    },
+
+    "timestamps": {
+
+      "type": "object",
+
+      "properties": {
+
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+
+        "ingested_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+
+      }
+
+    },
+
+    "status": {
+
+      "type": "object",
+
+      "properties": {
+
+        "validated": {
+          "type": "boolean"
+        },
+
+        "processed": {
+          "type": "boolean"
+        },
+
+        "archived": {
+          "type": "boolean"
+        }
+
+      }
+
+    }
+
+  }
+
+}
