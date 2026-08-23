@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "energy-taxonomy.json",
+  "title": "Signalcore Energy Taxonomy",
+  "description": "Controlled vocabulary for Signalcore global energy intelligence.",
+  "type": "object",
+
+  "properties": {
+
+    "sectors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "power",
+          "oil_and_gas",
+          "renewables",
+          "nuclear",
+          "energy_storage",
+          "hydrogen",
+          "energy_infrastructure",
+          "energy_technology"
+        ]
+      }
+    },
+
+    "subsectors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "technologies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "event_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "entity_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "geographies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+
+  }
+}
