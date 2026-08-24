@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "intelligence-object.schema.json",
   "title": "Signal Intelligence Object",
-  "description": "Canonical intelligence object assembled by the Orchestrator from all specialist agent outputs.",
+  "description": "Canonical intelligence object assembled by the Signalcore Orchestrator from validated signals and specialist intelligence outputs.",
   "type": "object",
 
   "required": [
@@ -10,7 +10,6 @@
     "version",
     "signal",
     "classification",
-    "buyer_intent",
     "trend",
     "competitor",
     "recommendations",
@@ -64,7 +63,6 @@
     },
 
     "metadata": {
-
       "type": "object",
 
       "required": [
@@ -100,6 +98,21 @@
           "type": "string"
         },
 
+        "domain": {
+          "type": "string",
+          "enum": [
+            "energy"
+          ]
+        },
+
+        "sector": {
+          "type": "string"
+        },
+
+        "geography": {
+          "type": "string"
+        },
+
         "orchestrator_version": {
           "type": "string"
         },
@@ -115,33 +128,25 @@
         }
 
       }
-
     },
 
     "audit": {
-
       "type": "object",
 
       "properties": {
 
         "executed_agents": {
-
           "type": "array",
-
           "items": {
             "type": "string"
           }
-
         },
 
         "execution_order": {
-
           "type": "array",
-
           "items": {
             "type": "string"
           }
-
         },
 
         "validation_passed": {
@@ -157,9 +162,7 @@
         }
 
       }
-
     }
 
   }
-
 }
