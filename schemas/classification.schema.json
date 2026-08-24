@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "classification.schema.json",
   "title": "Signal Classification",
-  "description": "Classification produced by the Signal Classification Agent.",
+  "description": "Structured classification of a validated intelligence signal within the energy domain.",
   "type": "object",
 
   "required": [
     "primary_category",
-    "confidence",
-    "business_impact"
+    "business_impact",
+    "confidence"
   ],
 
   "properties": {
@@ -16,15 +16,18 @@
     "primary_category": {
       "type": "string",
       "enum": [
-        "operational",
         "market",
-        "buyer",
-        "competitive",
-        "product",
         "technology",
         "financial",
         "regulatory",
-        "hiring"
+        "operational",
+        "competitive",
+        "infrastructure",
+        "supply_chain",
+        "investment",
+        "project",
+        "workforce",
+        "geopolitical"
       ]
     },
 
@@ -35,32 +38,41 @@
       }
     },
 
+    "sector": {
+      "type": "string"
+    },
+
+    "subsector": {
+      "type": "string"
+    },
+
+    "event_type": {
+      "type": "string"
+    },
+
     "business_function": {
       "type": "array",
       "items": {
         "type": "string",
         "enum": [
-          "Recruiting",
-          "Human Resources",
+          "Strategy",
           "Operations",
-          "Sales",
-          "Marketing",
           "Engineering",
           "Finance",
-          "Customer Success",
+          "Procurement",
+          "Supply Chain",
+          "Business Development",
+          "Sales",
+          "Marketing",
+          "Regulatory",
+          "Government Affairs",
+          "Investment",
           "Executive"
         ]
       }
     },
 
     "workflow": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
-    "industry": {
       "type": "array",
       "items": {
         "type": "string"
@@ -95,6 +107,38 @@
       }
     },
 
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "energy-entity.schema.json"
+      }
+    },
+
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "energy-event.schema.json"
+      }
+    },
+
+    "geography": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "jurisdiction": {
+          "type": "string"
+        }
+      }
+    },
+
     "pain_categories": {
       "type": "array",
       "items": {
@@ -119,12 +163,6 @@
       ]
     },
 
-    "confidence": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 1
-    },
-
     "evidence": {
       "type": "array",
       "items": {
@@ -134,6 +172,12 @@
 
     "reasoning_summary": {
       "type": "string"
+    },
+
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
     },
 
     "classification_timestamp": {
