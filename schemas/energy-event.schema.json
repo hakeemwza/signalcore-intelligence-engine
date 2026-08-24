@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "energy-event.schema.json",
+  "title": "Energy Event",
+  "description": "Canonical representation of an event detected within global energy markets.",
+  "type": "object",
+
+  "required": [
+    "event_id",
+    "event_type",
+    "confidence"
+  ],
+
+  "properties": {
+
+    "event_id": {
+      "type": "string"
+    },
+
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "project_announcement",
+        "project_approval",
+        "project_financing",
+        "project_construction",
+        "project_commissioning",
+        "project_expansion",
+        "project_delay",
+        "project_cancellation",
+        "contract_award",
+        "procurement",
+        "acquisition",
+        "partnership",
+        "investment",
+        "divestment",
+        "capacity_addition",
+        "capacity_retirement",
+        "market_entry",
+        "market_exit",
+        "regulatory_change",
+        "policy_change",
+        "technology_deployment",
+        "technology_breakthrough",
+        "supply_disruption",
+        "demand_change",
+        "facility_expansion",
+        "facility_closure",
+        "price_change",
+        "production_change",
+        "trade_change"
+      ]
+    },
+
+    "title": {
+      "type": "string"
+    },
+
+    "description": {
+      "type": "string"
+    },
+
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "sector": {
+      "type": "string"
+    },
+
+    "subsector": {
+      "type": "string"
+    },
+
+    "technology": {
+      "type": "string"
+    },
+
+    "geography": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "jurisdiction": {
+          "type": "string"
+        }
+      }
+    },
+
+    "capacity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+
+    "financial_value": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        }
+      }
+    },
+
+    "event_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "source_signal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+
+    "reasoning_summary": {
+      "type": "string"
+    },
+
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+
+  }
+}
