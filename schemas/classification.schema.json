@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "classification.schema.json",
   "title": "Signal Classification",
-  "description": "Structured classification of a validated intelligence signal within the energy domain.",
+  "description": "Structured classification produced by the Signal Classification Agent for energy intelligence.",
   "type": "object",
 
   "required": [
     "primary_category",
-    "business_impact",
-    "confidence"
+    "confidence",
+    "business_impact"
   ],
 
   "properties": {
@@ -16,12 +16,12 @@
     "primary_category": {
       "type": "string",
       "enum": [
+        "operational",
         "market",
+        "competitive",
         "technology",
         "financial",
         "regulatory",
-        "operational",
-        "competitive",
         "infrastructure",
         "supply_chain",
         "investment",
@@ -36,18 +36,6 @@
       "items": {
         "type": "string"
       }
-    },
-
-    "sector": {
-      "type": "string"
-    },
-
-    "subsector": {
-      "type": "string"
-    },
-
-    "event_type": {
-      "type": "string"
     },
 
     "business_function": {
@@ -79,6 +67,25 @@
       }
     },
 
+    "industry": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "sector": {
+      "type": "string"
+    },
+
+    "subsector": {
+      "type": "string"
+    },
+
+    "event_type": {
+      "type": "string"
+    },
+
     "organization_type": {
       "type": "array",
       "items": {
@@ -101,6 +108,20 @@
     },
 
     "products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "pain_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "themes": {
       "type": "array",
       "items": {
         "type": "string"
@@ -139,20 +160,6 @@
       }
     },
 
-    "pain_categories": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
-    "themes": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
     "business_impact": {
       "type": "string",
       "enum": [
@@ -172,12 +179,6 @@
 
     "reasoning_summary": {
       "type": "string"
-    },
-
-    "confidence": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 1
     },
 
     "classification_timestamp": {
