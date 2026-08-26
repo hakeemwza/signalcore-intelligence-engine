@@ -1,11 +1,11 @@
-Signalcore Energy Intelligence Architecture v1.0
+Signalcore Energy Intelligence Architecture 
 
 Status: Draft / Build Specification
 Product: Signalcore
 Domain: Global Energy Intelligence
 Architecture principle: Detect → Validate → Classify → Connect → Interpret → Recommend
 
-────────
+
 
 1. Mission
 
@@ -24,7 +24,7 @@ The system converts heterogeneous public and enterprise information into traceab
 7. What risks and opportunities does it create?
 8. What should a decision-maker monitor or consider doing?
 
-────────
+
 
 2. Core Intelligence Pipeline
 
@@ -79,7 +79,7 @@ CANONICAL SIGNAL
      ALERT     BRIEF      REPORT
 ```
 
-────────
+
 
 3. Architectural Layers
 
@@ -154,7 +154,6 @@ Outputs:
 • Market reports
 • Optional newsletters
 
-────────
 
 4. Energy Domain Model
 
@@ -220,7 +219,7 @@ Energy Infrastructure
 
 The taxonomy should expand from observed data and customer requirements rather than attempting to model every energy concept in v1.
 
-────────
+
 
 5. Energy Event Model
 
@@ -269,7 +268,7 @@ Example:
 }
 ```
 
-────────
+
 
 6. Canonical Signal
 
@@ -292,7 +291,7 @@ A canonical signal should preserve:
 
 Signalcore must preserve source lineage so downstream intelligence can always be traced back to evidence.
 
-────────
+
 
 7. Multidimensional Classification
 
@@ -330,7 +329,7 @@ confidence
 
 This replaces the old recruiting-centric assumption that every signal must primarily represent a buyer, recruiting, product, or workforce event.
 
-────────
+
 
 8. Trend Intelligence
 
@@ -367,7 +366,7 @@ These should be retained.
 
 Every material trend should be traceable to the signals supporting it.
 
-────────
+
 
 9. Market Intelligence
 
@@ -404,7 +403,7 @@ A market summary should contain:
 
 The recruiting-centric buyer_behavior concept should become an optional or generalized stakeholder_dynamics concept.
 
-────────
+
 
 10. Competitive Intelligence
 
@@ -433,7 +432,7 @@ The competitive engine should answer:
 
 The existing competitor.schema.json should be generalized rather than discarded.
 
-────────
+
 
 11. Impact Analysis
 
@@ -453,7 +452,7 @@ Impact should be separated from confidence.
 
 A signal can be highly consequential while evidence confidence remains moderate.
 
-────────
+
 
 12. Signal Scoring
 
@@ -474,7 +473,7 @@ Initial weights should not be hard-coded without empirical validation.
 
 The scoring model should be calibrated against real energy signals and, eventually, customer feedback.
 
-────────
+
 
 13. Evidence and Lineage
 
@@ -502,7 +501,7 @@ Signalcore should distinguish:
 
 This prevents generated narrative from being confused with source facts.
 
-────────
+
 
 14. Confidence
 
@@ -519,7 +518,7 @@ Confidence should consider factors such as:
 
 Confidence must not be treated as a substitute for evidence.
 
-────────
+
 
 15. Intelligence Object
 
@@ -546,7 +545,7 @@ Optional analytical components:
 
 buyer_intent becomes an optional commercial-intelligence module rather than a universal requirement.
 
-────────
+
 
 16. Auditability
 
@@ -565,7 +564,7 @@ Minimum audit concepts:
 
 The system should make it possible to explain how a final intelligence object was produced.
 
-────────
+
 
 17. Agent Architecture
 
@@ -588,7 +587,7 @@ Agents should have narrow responsibilities and produce schema-validated outputs.
 
 The Orchestrator assembles these outputs into the canonical intelligence object.
 
-────────
+
 
 18. MVP Scope
 
@@ -620,7 +619,7 @@ Initial intelligence types
 
 The architecture should remain extensible to oil & gas, nuclear, hydrogen, and additional markets.
 
-────────
+
 
 19. Initial Schema Migration
 
@@ -650,7 +649,7 @@ Add
 • energy-event.schema.json
 • impact-analysis.schema.json
 
-────────
+
 
 20. Product Direction
 
@@ -670,7 +669,7 @@ Strategic Intelligence
 
 This progression is the foundation for future enterprise products.
 
-────────
+
 
 21. Build-in-Public Strategy
 
@@ -691,7 +690,7 @@ Content should demonstrate actual engineering progress:
 
 The public narrative should emphasize building and validating a real intelligence system, not claiming finished expertise before the system and evidence justify it.
 
-────────
+
 
 22. Commercial Validation
 
@@ -711,7 +710,7 @@ Enterprise intelligence infrastructure
 
 Pilot pricing should be validated through actual customer conversations and scope rather than assumed from the outset.
 
-────────
+
 
 23. Non-Goals for v1
 
@@ -727,7 +726,7 @@ Do not build:
 
 The priority is high-quality intelligence objects, not feature count.
 
-────────
+
 
 24. Definition of Done for the First Milestone
 
@@ -748,7 +747,7 @@ The first technical milestone is complete when Signalcore can:
 
 The resulting intelligence must be explainable from the underlying evidence.
 
-────────
+
 
 25. Guiding Principle
 
