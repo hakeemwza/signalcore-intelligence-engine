@@ -1,0 +1,20 @@
+{
+  "impact_id": "impact_bellefield_00000001",
+  "financial_impact": {"magnitude": "moderate", "direction": "positive", "reasoning": "Signals continued capital deployment in utility-scale storage, though modest relative to total U.S. grid investment."},
+  "infrastructure_impact": {"magnitude": "high", "direction": "positive", "reasoning": "Represents concrete grid-capacity growth consistent with a documented 70% three-year average annual growth trend."},
+  "market_impact": {"magnitude": "moderate", "direction": "positive", "reasoning": "Reinforces solar-plus-storage pairing as the dominant new-capacity mix per EIA's aggregate data."},
+  "time_horizon": "short_term",
+  "risks": ["Plans are explicitly described as contingent (\"if those plans materialize\") in the source, indicating execution risk."],
+  "opportunities": ["Would become the largest power storage facility in the United States if realized, reinforcing solar-plus-storage as the leading new-capacity paradigm."],
+  "strategic_implication": "Continued rapid buildout of utility-scale battery storage, exemplified by flagship projects like Bellefield, signals that decision-makers in adjacent segments should treat storage-pairing as a structural rather than cyclical trend.",
+  "sector": "energy_storage",
+  "geography": {"region": "united_states", "country": "US"},
+  "entity_ids": ["ent_bellefield_00000001", "ent_caiso_00000001"],
+  "supporting_signal_ids": ["sig_eia_battery_storage_00000001"],
+  "supporting_event_ids": ["evt_bellefield_00000001"],
+  "supporting_evidence": ["EIA reports 70% three-year average annual growth and 8.3 GW added in H1 2026; Bellefield plans corroborated by AES's project page referenced in the source article."],
+  "confidence": 0.65,
+  "reasoning_summary": "Confidence is moderate rather than high because the Bellefield-specific expansion is explicitly plan-stage/contingent per the source's own hedge language, even though the underlying sector-wide infrastructure trend is well-evidenced.",
+  "analysis_timestamp": "2026-09-03T00:00:00Z",
+  "agent_version": "0.1.0-task18-mock"
+}

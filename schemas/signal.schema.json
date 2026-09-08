@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "signal.schema.json",
   "title": "Signal",
-  "description": "Canonical representation of a validated intelligence signal.",
+  "description": "Canonical representation of a validated intelligence signal, source-agnostic across company announcements, regulatory/government publications, financial disclosures, project announcements, procurement notices, industry publications, research reports, market data, job postings, and public community/social sources. A Signal is a raw observation: it carries identity, source lineage, original content, timestamps, and (once known) basic energy-domain dimensions. It is not the assembled Intelligence Object and does not carry trend, market, impact, or recommendation content.",
   "type": "object",
 
   "required": [
@@ -32,11 +32,27 @@
       "properties": {
 
         "platform": {
-          "type": "string"
+          "type": "string",
+          "description": "The category of source this signal originated from.",
+          "enum": [
+            "company_announcement",
+            "regulatory_publication",
+            "government_release",
+            "financial_disclosure",
+            "project_announcement",
+            "procurement_notice",
+            "industry_publication",
+            "research_report",
+            "market_data",
+            "job_posting",
+            "community_social",
+            "other"
+          ]
         },
 
-        "subreddit": {
-          "type": "string"
+        "community": {
+          "type": "string",
+          "description": "Name of the specific community/forum/group the signal was published in, when the source is a community/social platform (e.g. a subreddit name, a LinkedIn group, a forum name). Optional; not applicable to most source types. Replaces the earlier Reddit-only 'subreddit' field."
         },
 
         "url": {
@@ -80,14 +96,6 @@
 
       "properties": {
 
-        "score": {
-          "type": "integer"
-        },
-
-        "comments": {
-          "type": "integer"
-        },
-
         "language": {
           "type": "string"
         },
@@ -101,10 +109,53 @@
           "items": {
             "type": "string"
           }
+        },
+
+        "engagement": {
+          "type": "object",
+          "description": "Optional community/social engagement metrics (e.g. upvotes, comment count). Not applicable to most source types; present only when the source provides them. Replaces the earlier universal, Reddit-only top-level 'score'/'comments' fields.",
+          "properties": {
+            "score": {
+              "type": "integer"
+            },
+            "comment_count": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
         }
 
       }
 
+    },
+
+    "sector": {
+      "$ref": "common-defs.schema.json#/$defs/sector"
+    },
+
+    "subsector": {
+      "type": "string"
+    },
+
+    "technology": {
+      "type": "string"
+    },
+
+    "geography": {
+      "$ref": "common-defs.schema.json#/$defs/geography"
+    },
+
+    "event_type": {
+      "$ref": "energy-event.schema.json#/properties/event_type",
+      "description": "Reuses the same event type vocabulary as energy-event.schema.json, so a Signal's provisional event typing (if known at ingestion/detection time) stays consistent with the event model used downstream. Optional: most signals will not yet have an event type at this stage of the pipeline."
+    },
+
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Entity IDs mentioned in or associated with this signal, if known at this stage. References entity_id values from energy-entity.schema.json; does not embed full entity objects, since entity resolution happens downstream of the raw Signal."
     },
 
     "timestamps": {

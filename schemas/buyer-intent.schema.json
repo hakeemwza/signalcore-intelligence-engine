@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "buyer-intent.schema.json",
   "title": "Buyer Intent Assessment",
-  "description": "Structured output produced by the Buyer Intent Agent.",
+  "description": "Structured output produced by the Buyer Intent Agent. An optional commercial-intelligence module (per the architecture's Intelligence Object modularity) rather than a universal requirement -- most intelligence objects will not include this at all; it is only produced when a specific entity's purchase-readiness is being assessed for commercial/BD purposes.",
   "type": "object",
 
   "required": [
@@ -12,6 +12,11 @@
   ],
 
   "properties": {
+
+    "buyer_entity_id": {
+      "type": "string",
+      "description": "Entity ID (entity_id from energy-entity.schema.json) of the entity whose buying behavior this assessment describes. References the canonical entity rather than embedding it."
+    },
 
     "buying_stage": {
       "type": "string",
@@ -35,7 +40,8 @@
     "confidence": {
       "type": "number",
       "minimum": 0,
-      "maximum": 1
+      "maximum": 1,
+      "description": "Confidence in this buyer intent assessment itself, not the size or importance of the opportunity."
     },
 
     "decision_drivers": {
@@ -85,25 +91,20 @@
       ]
     },
 
-    "switching_indicators": {
+    "observed_technologies": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Technologies observed in connection with this buying signal. Replaces the earlier, SaaS-oriented 'observed_products'."
     },
 
-    "observed_products": {
+    "observed_vendor_entity_ids": {
       "type": "array",
       "items": {
         "type": "string"
-      }
-    },
-
-    "observed_vendors": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+      },
+      "description": "Entity IDs of vendors/suppliers observed in connection with this buying signal, referenced by ID rather than as free-text vendor names. Replaces the earlier, SaaS-oriented 'observed_vendors'."
     },
 
     "timeline_indicators": {
@@ -133,5 +134,7 @@
       "type": "string"
     }
 
-  }
+  },
+
+  "additionalProperties": false
 }

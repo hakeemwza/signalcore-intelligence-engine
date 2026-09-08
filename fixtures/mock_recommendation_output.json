@@ -1,0 +1,27 @@
+{
+  "recommendations": [
+    {
+      "recommendation_id": "rec_bellefield_00000001",
+      "title": "Track Bellefield capacity-doubling completion and evaluate portfolio-wide solar-plus-storage pairing",
+      "objective": "Position to capitalize on the structural trend toward paired solar-plus-storage capacity ahead of confirmed completion.",
+      "description": "Given EIA's reported 70% three-year growth trend and Bellefield's planned doubling to become the largest U.S. storage facility, monitor completion against the stated November 2026 target and assess applicability of similar pairing to other assets.",
+      "category": "infrastructure",
+      "priority": "medium",
+      "urgency": "planned",
+      "expected_business_impact": "medium",
+      "estimated_effort": "medium",
+      "estimated_timeframe": "Q4 2026",
+      "success_metrics": ["Confirmation of Bellefield's doubled capacity coming online as planned by November 2026"],
+      "risks": ["Project plans may slip past the stated November 2026 target, as acknowledged in the source."],
+      "supporting_impact_ids": ["impact_bellefield_00000001"],
+      "supporting_signal_ids": ["sig_eia_battery_storage_00000001"],
+      "supporting_evidence": ["EIA-reported capacity growth trend and Bellefield-specific expansion plan."],
+      "reasoning_summary": "Follows directly from the infrastructure_impact and market_impact findings, tempered by the moderate confidence reflecting the plan-stage nature of the Bellefield expansion.",
+      "confidence": 0.6
+    }
+  ],
+  "overall_priority": "medium",
+  "overall_confidence": 0.6,
+  "analysis_timestamp": "2026-09-03T00:00:00Z",
+  "agent_version": "0.1.0-task18-mock"
+}

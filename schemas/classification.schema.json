@@ -75,7 +75,7 @@
     },
 
     "sector": {
-      "type": "string"
+      "$ref": "common-defs.schema.json#/$defs/sector"
     },
 
     "subsector": {
@@ -83,7 +83,8 @@
     },
 
     "event_type": {
-      "type": "string"
+      "$ref": "energy-event.schema.json#/properties/event_type",
+      "description": "Reuses the same event type vocabulary as energy-event.schema.json (the single source of truth for event types), rather than an independent classification-level vocabulary. Optional: a classification may legitimately be uncertain about event type."
     },
 
     "organization_type": {
@@ -100,27 +101,6 @@
       }
     },
 
-    "vendors": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
-    "products": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
-    "pain_categories": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
     "themes": {
       "type": "array",
       "items": {
@@ -131,37 +111,18 @@
     "entities": {
       "type": "array",
       "items": {
-        "$ref": "energy-entity.schema.json"
-      }
-    },
-
-    "events": {
-      "type": "array",
-      "items": {
-        "$ref": "energy-event.schema.json"
-      }
+        "type": "string"
+      },
+      "description": "Entity IDs (entity_id values from energy-entity.schema.json) involved in this classification. References entities by ID rather than embedding full entity objects, consistent with how signal.schema.json and energy-event.schema.json reference entities; full entity resolution is a separate downstream concern, not part of Classification."
     },
 
     "geography": {
-      "type": "object",
-      "properties": {
-        "region": {
-          "type": "string"
-        },
-        "country": {
-          "type": "string"
-        },
-        "market": {
-          "type": "string"
-        },
-        "jurisdiction": {
-          "type": "string"
-        }
-      }
+      "$ref": "common-defs.schema.json#/$defs/geography"
     },
 
     "business_impact": {
       "type": "string",
+      "description": "Coarse, qualitative impact indicator at classification time. This is deliberately lightweight (not a full impact-analysis model spanning strategic/financial/operational/regulatory/market dimensions); that richer capability, if built, belongs in a separate impact-analysis schema, not here.",
       "enum": [
         "low",
         "medium",
@@ -170,11 +131,19 @@
       ]
     },
 
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "The classification system's own assessed confidence in this classification. This is an independent judgment, not a derived count or presence of 'evidence' entries -- evidence supports a classification, it does not by itself constitute confidence."
+    },
+
     "evidence": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "Supporting evidentiary statements or citations for this classification. Distinct from 'confidence': the number or content of evidence entries does not itself define the confidence value."
     },
 
     "reasoning_summary": {

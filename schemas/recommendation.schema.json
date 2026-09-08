@@ -2,12 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "recommendation.schema.json",
   "title": "Recommendation",
-  "description": "Structured recommendations produced by the Recommendation Engine.",
+  "description": "Structured decision-support recommendations produced by the Recommendation Engine, following from Impact Analysis (SIGNAL/INTELLIGENCE -> EVIDENCE -> IMPACT -> STRATEGIC IMPLICATION -> RECOMMENDED ACTION). Recommendations describe what a decision-maker should consider doing; they are not a restatement of the impact assessment itself, and they remain subject to human judgment and approval.",
   "type": "object",
 
   "required": [
     "recommendations",
-    "confidence"
+    "overall_confidence"
   ],
 
   "properties": {
@@ -44,16 +44,16 @@
 
           "category": {
             "type": "string",
+            "description": "The domain this recommendation concerns, aligned with impact-analysis.schema.json's impact dimensions so a recommendation can be traced back to the kind of impact that motivated it. 'research' is preserved as an additional, genuinely distinct decision-support category (e.g. 'monitor further before acting') not covered by any impact dimension.",
             "enum": [
-              "sales",
-              "marketing",
-              "product",
-              "operations",
-              "customer_success",
-              "recruiting",
-              "technology",
-              "research",
-              "strategy"
+              "strategic",
+              "financial",
+              "operational",
+              "regulatory",
+              "market",
+              "infrastructure",
+              "competitive",
+              "research"
             ]
           },
 
@@ -121,6 +121,14 @@
             }
           },
 
+          "supporting_impact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Impact IDs (impact_id values from impact-analysis.schema.json) this recommendation follows from -- closes the traceability gap between Impact Analysis and Recommendation named in the architecture's intended flow. References the canonical impact assessment by ID rather than embedding or restating it."
+          },
+
           "supporting_signal_ids": {
             "type": "array",
             "items": {
@@ -142,13 +150,15 @@
           "confidence": {
             "type": "number",
             "minimum": 0,
-            "maximum": 1
+            "maximum": 1,
+            "description": "Confidence in this specific recommendation itself, not the magnitude of the impact it responds to or the size of the opportunity/risk. A high-priority recommendation can still carry only moderate confidence."
           }
 
-        }
+        },
+
+        "additionalProperties": false
 
       }
-
     },
 
     "overall_priority": {
@@ -164,7 +174,8 @@
     "overall_confidence": {
       "type": "number",
       "minimum": 0,
-      "maximum": 1
+      "maximum": 1,
+      "description": "Confidence in this recommendation set as a whole, not the magnitude of impact or business importance."
     },
 
     "analysis_timestamp": {
@@ -176,5 +187,7 @@
       "type": "string"
     }
 
-  }
+  },
+
+  "additionalProperties": false
 }

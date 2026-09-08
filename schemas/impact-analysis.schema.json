@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "impact-analysis.schema.json",
+  "title": "Impact Analysis",
+  "description": "Structured output produced by the Impact Analysis Agent. Sits after Trend/Market/Competitive analysis and before Recommendation. Answers what a signal/trend could affect, how significantly, in what direction, over what timeframe, and what risks/opportunities/strategic implications follow -- distinct from Classification (which already carries sector/event/entity/technology classification) and distinct from Recommendation (which decides what to do about it).",
+  "type": "object",
+
+  "$defs": {
+
+    "impact_dimension": {
+      "type": "object",
+      "description": "Consistent representation used for each of the seven impact dimensions (strategic, financial, operational, regulatory, market, infrastructure, competitive). A bounded, non-empirically-calibrated magnitude/direction pair plus free-text reasoning -- not a numeric score pretending to be validated.",
+      "required": [
+        "magnitude"
+      ],
+      "properties": {
+        "magnitude": {
+          "type": "string",
+          "enum": [
+            "negligible",
+            "low",
+            "moderate",
+            "high",
+            "critical"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative",
+            "mixed",
+            "neutral",
+            "unknown"
+          ]
+        },
+        "reasoning": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+
+  },
+
+  "required": [
+    "impact_id",
+    "confidence"
+  ],
+
+  "properties": {
+
+    "impact_id": {
+      "type": "string",
+      "description": "Stable identifier for this Impact Analysis record, following the same _id naming convention as trend_id/event_id/entity_id elsewhere in the repository."
+    },
+
+    "strategic_impact": {
+      "$ref": "#/$defs/impact_dimension"
+    },
+
+    "financial_impact": {
+      "$ref": "#/$defs/impact_dimension"
+    },
+
+    "operational_impact": {
+      "$ref": "#/$defs/impact_dimension"
+    },
+
+    "regulatory_impact": {
+      "$ref": "#/$defs/impact_dimension"
+    },
+
+    "market_impact": {
+      "$ref": "#/$defs/impact_dimension"
+    },
+
+    "infrastructure_impact": {
+      "$ref": "#/$defs/impact_dimension"
+    },
+
+    "competitive_impact": {
+      "$ref": "#/$defs/impact_dimension"
+    },
+
+    "time_horizon": {
+      "type": "string",
+      "enum": [
+        "immediate",
+        "short_term",
+        "medium_term",
+        "long_term",
+        "unknown"
+      ]
+    },
+
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Potential negative consequences created or increased by the analyzed signal/trend. Not a recommendation of what to do about them."
+    },
+
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Potential positive commercial, operational, strategic, or market opportunities created by the analyzed signal/trend. Not a recommendation of what to do about them."
+    },
+
+    "strategic_implication": {
+      "type": "string",
+      "description": "The higher-level interpretation of why this impact matters to a decision-maker. Still describes why it matters, not what to do -- that is Recommendation's role."
+    },
+
+    "sector": {
+      "$ref": "common-defs.schema.json#/$defs/sector",
+      "description": "Lightweight sector context for interpreting this impact assessment -- not a re-classification. Full sector/subsector/event/entity/technology classification already lives on the canonical Signal/Classification/Event/Entity records this impact assessment references."
+    },
+
+    "geography": {
+      "$ref": "common-defs.schema.json#/$defs/geography",
+      "description": "Lightweight geographic scope for this impact assessment."
+    },
+
+    "entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Entity IDs (entity_id values from energy-entity.schema.json) affected by or relevant to this impact assessment. References canonical entities by ID; does not embed full entity records."
+    },
+
+    "supporting_signal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_trend_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Free-text supporting evidentiary statements, matching the same shape already used in trend.schema.json, competitor.schema.json, and recommendation.schema.json."
+    },
+
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence measures certainty in the impact assessment; it does not represent impact magnitude, business importance, or strategic value. A high-impact assessment can have moderate confidence, and vice versa -- the two are independent."
+    },
+
+    "reasoning_summary": {
+      "type": "string"
+    },
+
+    "analysis_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+
+    "agent_version": {
+      "type": "string"
+    }
+
+  },
+
+  "additionalProperties": false
+}

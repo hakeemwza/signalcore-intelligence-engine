@@ -1,0 +1,11 @@
+{
+  "signal_id": 12345,
+  "source": {
+    "platform": "company_press_release"
+  },
+  "metadata": {
+    "score": "high"
+  },
+  "timestamps": {},
+  "status": {}
+}

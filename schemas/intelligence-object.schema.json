@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "intelligence-object.schema.json",
   "title": "Signal Intelligence Object",
-  "description": "Canonical intelligence object assembled by the Signalcore Orchestrator from validated signals and specialist intelligence outputs.",
+  "description": "Canonical intelligence object assembled by the Signalcore Orchestrator from validated signals and specialist intelligence outputs. Modular per the architecture: Signal, Classification, and Audit are the only required core components; every analytical component (entity/event analysis, trend, market, competitive, recommendations, executive brief, newsletter, buyer intent) is optional, since not every intelligence object will have every analytical stage completed.",
   "type": "object",
 
   "required": [
@@ -10,10 +10,7 @@
     "version",
     "signal",
     "classification",
-    "trend",
-    "competitor",
-    "recommendations",
-    "metadata"
+    "audit"
   ],
 
   "properties": {
@@ -34,8 +31,25 @@
       "$ref": "classification.schema.json"
     },
 
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "energy-entity.schema.json"
+      },
+      "description": "Fully resolved Entity records ('Entity Analysis' in the architecture) involved in this intelligence object. Unlike Signal/Classification/Event, which reference entities by ID (entity resolution may not yet be complete at those pipeline stages), this final assembled artifact embeds the full canonical entity objects, since by this point in the pipeline entity resolution is expected to be complete and the Intelligence Object is meant to be a self-contained, traceable deliverable."
+    },
+
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "energy-event.schema.json"
+      },
+      "description": "Fully resolved Event records ('Event Analysis' in the architecture) underlying this intelligence object, embedded in full for the same self-contained-deliverable reason as 'entities' above."
+    },
+
     "buyer_intent": {
-      "$ref": "buyer-intent.schema.json"
+      "$ref": "buyer-intent.schema.json",
+      "description": "Optional commercial-intelligence module, not a universal requirement."
     },
 
     "trend": {
@@ -48,6 +62,11 @@
 
     "recommendations": {
       "$ref": "recommendation.schema.json"
+    },
+
+    "impact_analysis": {
+      "$ref": "impact-analysis.schema.json",
+      "description": "Optional analytical component (architecture Section 15). Sits after Trend/Market/Competitive analysis and before Recommendation; not every intelligence object will have completed this stage."
     },
 
     "market_summary": {
@@ -90,10 +109,6 @@
           "maximum": 1
         },
 
-        "pipeline_version": {
-          "type": "string"
-        },
-
         "workflow": {
           "type": "string"
         },
@@ -106,15 +121,11 @@
         },
 
         "sector": {
-          "type": "string"
+          "$ref": "common-defs.schema.json#/$defs/sector"
         },
 
         "geography": {
-          "type": "string"
-        },
-
-        "orchestrator_version": {
-          "type": "string"
+          "$ref": "common-defs.schema.json#/$defs/geography"
         },
 
         "created_at": {
@@ -127,11 +138,21 @@
           "format": "date-time"
         }
 
-      }
+      },
+
+      "additionalProperties": false
     },
 
     "audit": {
       "type": "object",
+
+      "description": "Minimum audit concepts per the architecture's Auditability section. Record-level creation/update timestamps are tracked via metadata.created_at/updated_at rather than duplicated here.",
+
+      "required": [
+        "executed_agents",
+        "execution_order",
+        "validation_passed"
+      ],
 
       "properties": {
 
@@ -159,10 +180,22 @@
 
         "human_review_completed": {
           "type": "boolean"
+        },
+
+        "pipeline_version": {
+          "type": "string"
+        },
+
+        "orchestrator_version": {
+          "type": "string"
         }
 
-      }
+      },
+
+      "additionalProperties": false
     }
 
-  }
+  },
+
+  "additionalProperties": false
 }

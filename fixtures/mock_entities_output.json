@@ -1,0 +1,44 @@
+[
+  {
+    "entity_id": "ent_eia_00000001",
+    "entity_type": "government",
+    "name": "U.S. Energy Information Administration (EIA)",
+    "country": "US",
+    "confidence": 0.95
+  },
+  {
+    "entity_id": "ent_bellefield_00000001",
+    "entity_type": "facility",
+    "name": "Bellefield Solar and Energy Storage Farm",
+    "sector": "energy_storage",
+    "subsector": "battery_storage",
+    "country": "US",
+    "confidence": 0.9
+  },
+  {
+    "entity_id": "ent_manatee_00000001",
+    "entity_type": "facility",
+    "name": "Manatee Solar Energy Center",
+    "sector": "energy_storage",
+    "subsector": "battery_storage",
+    "country": "US",
+    "confidence": 0.85
+  },
+  {
+    "entity_id": "ent_gemini_00000001",
+    "entity_type": "facility",
+    "name": "Gemini Solar Hybrid",
+    "sector": "energy_storage",
+    "subsector": "battery_storage",
+    "country": "US",
+    "confidence": 0.85
+  },
+  {
+    "entity_id": "ent_caiso_00000001",
+    "entity_type": "grid",
+    "name": "California Independent System Operator (CAISO)",
+    "sector": "power",
+    "country": "US",
+    "confidence": 0.9
+  }
+]

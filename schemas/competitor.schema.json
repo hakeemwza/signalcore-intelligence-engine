@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "competitor.schema.json",
   "title": "Competitive Intelligence",
-  "description": "Structured output produced by the Competitor Analysis Agent.",
+  "description": "Structured output produced by the Competitor Analysis Agent. Describes how organizations are strategically positioning themselves in an energy market (capacity, pipeline, geography, technology, capital, partnerships/M&A activity), not software feature/pricing/churn comparison.",
   "type": "object",
 
   "required": [
@@ -21,16 +21,65 @@
           "name"
         ],
         "properties": {
+
+          "entity_id": {
+            "type": "string",
+            "description": "Entity ID (entity_id from energy-entity.schema.json) for this competitor, if resolved. References the canonical entity rather than embedding a full entity object."
+          },
+
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Fallback display name, always present even before/without full entity resolution."
           },
-          "product": {
-            "type": "string"
+
+          "sector": {
+            "$ref": "common-defs.schema.json#/$defs/sector"
           },
-          "industry": {
-            "type": "string"
+
+          "geography": {
+            "$ref": "common-defs.schema.json#/$defs/geography",
+            "description": "This competitor's geographic presence/footprint."
+          },
+
+          "capacity": {
+            "$ref": "common-defs.schema.json#/$defs/quantity",
+            "description": "Operating/installed capacity attributed to this competitor."
+          },
+
+          "manufacturing_capacity": {
+            "$ref": "common-defs.schema.json#/$defs/quantity"
+          },
+
+          "capital_expenditure": {
+            "$ref": "common-defs.schema.json#/$defs/money"
+          },
+
+          "technology_exposure": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Technologies this competitor is known to be active in."
+          },
+
+          "project_pipeline": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Entity IDs (entity_id values, entity_type='project') representing this competitor's known project pipeline. References canonical project entities rather than embedding them."
+          },
+
+          "recent_event_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Event IDs (event_id values from energy-event.schema.json) for this competitor's recent strategic moves (e.g. partnership, acquisition, contract_award, market_entry, market_exit, investment, divestment -- see energy-event.schema.json#/properties/event_type). Referencing actual Event records ties competitive claims into the evidence chain instead of re-describing moves in a separate, parallel vocabulary."
           }
-        }
+
+        },
+        "additionalProperties": false
       }
     },
 
@@ -57,56 +106,6 @@
       "items": {
         "type": "string"
       }
-    },
-
-    "feature_comparisons": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "feature": {
-            "type": "string"
-          },
-          "comparison": {
-            "type": "string"
-          },
-          "winner": {
-            "type": "string"
-          }
-        }
-      }
-    },
-
-    "switching_indicators": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
-    "switching_reasons": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
-    "pricing_mentions": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-
-    "customer_sentiment": {
-      "type": "string",
-      "enum": [
-        "very_positive",
-        "positive",
-        "neutral",
-        "negative",
-        "very_negative"
-      ]
     },
 
     "market_opportunities": {
@@ -140,7 +139,8 @@
     "confidence": {
       "type": "number",
       "minimum": 0,
-      "maximum": 1
+      "maximum": 1,
+      "description": "Confidence in this competitive intelligence assessment itself, not the competitors' business importance or market share."
     },
 
     "reasoning_summary": {
@@ -156,5 +156,7 @@
       "type": "string"
     }
 
-  }
+  },
+
+  "additionalProperties": false
 }

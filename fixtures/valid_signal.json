@@ -1,0 +1,39 @@
+{
+  "signal_id": "sig_00000001",
+  "source": {
+    "platform": "company_announcement",
+    "url": "https://example.com/press-release/2026-solar-project",
+    "author": "example-corp"
+  },
+  "content": {
+    "title": "Example Solar Project Announcement",
+    "body": "Example Corp announced a new utility-scale solar project."
+  },
+  "metadata": {
+    "language": "en",
+    "industry": "energy",
+    "tags": ["solar", "project_announcement"],
+    "engagement": {
+      "score": 0,
+      "comment_count": 0
+    }
+  },
+  "sector": "renewables",
+  "subsector": "solar",
+  "technology": "photovoltaic",
+  "geography": {
+    "region": "united_states",
+    "country": "US"
+  },
+  "event_type": "project_announcement",
+  "entities": ["ent_00000001"],
+  "timestamps": {
+    "created_at": "2026-08-28T12:00:00Z",
+    "ingested_at": "2026-08-28T12:05:00Z"
+  },
+  "status": {
+    "validated": true,
+    "processed": false,
+    "archived": false
+  }
+}

@@ -54,7 +54,7 @@
     },
 
     "sector": {
-      "type": "string"
+      "$ref": "common-defs.schema.json#/$defs/sector"
     },
 
     "subsector": {
@@ -62,11 +62,13 @@
     },
 
     "country": {
-      "type": "string"
+      "$ref": "common-defs.schema.json#/$defs/iso_country",
+      "description": "A single ISO country code whose meaning depends on entity_type: for organizational entities (company, utility, developer, investor, government, regulator, etc.) this is typically the country of incorporation/jurisdiction; for physical/locational entities (project, facility, asset, grid) this is typically the country of physical operation. Deliberately kept as a single scalar rather than the compound common-defs geography object (which also carries market/jurisdiction), since those additional dimensions do not cleanly apply to every entity_type (e.g. a 'technology' or 'market' entity has no country of incorporation)."
     },
 
     "region": {
-      "type": "string"
+      "type": "string",
+      "description": "Free-text regional qualifier, subject to the same country-of-incorporation vs. physical-location ambiguity as 'country' above, resolved per entity_type. Not $ref'd to common-defs, since no standalone region definition exists there outside the compound geography object."
     },
 
     "description": {
@@ -76,15 +78,7 @@
     "identifiers": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          }
-        }
+        "$ref": "common-defs.schema.json#/$defs/identifier"
       }
     },
 
@@ -93,13 +87,15 @@
       "items": {
         "type": "string",
         "format": "uri"
-      }
+      },
+      "description": "URLs supporting this entity record's identity information (provenance). Not a full evidence/citation system -- just enough to trace where the identity information came from."
     },
 
     "confidence": {
       "type": "number",
       "minimum": 0,
-      "maximum": 1
+      "maximum": 1,
+      "description": "Confidence in this Entity record itself -- i.e. how confident the system is that this entity has been correctly identified and resolved (name, type, identifiers, etc.). This is not a measure of the entity's business importance, size, or influence."
     },
 
     "created_at": {
@@ -112,5 +108,7 @@
       "format": "date-time"
     }
 
-  }
+  },
+
+  "additionalProperties": false
 }

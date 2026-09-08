@@ -1,0 +1,19 @@
+{
+  "primary_category": "market",
+  "secondary_categories": ["infrastructure", "technology"],
+  "business_function": ["Strategy", "Investment"],
+  "industry": ["energy_storage", "solar"],
+  "sector": "energy_storage",
+  "subsector": "battery_storage",
+  "technologies": ["photovoltaic", "battery_storage"],
+  "organization_type": ["utility", "developer"],
+  "themes": ["capacity growth", "solar-storage pairing"],
+  "geography": {"region": "united_states", "country": "US"},
+  "event_type": "facility_expansion",
+  "business_impact": "high",
+  "confidence": 0.8,
+  "evidence": ["EIA Preliminary Monthly Electric Generator Inventory data showing a 70% three-year average annual growth rate in utility-scale battery storage capacity."],
+  "reasoning_summary": "Primary government statistical source reporting measured capacity growth, corroborated by named project-level detail (Bellefield, Manatee, Gemini).",
+  "classification_timestamp": "2026-09-03T00:00:00Z",
+  "agent_version": "0.1.0-task18-mock"
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "event_id": "evt_bellefield_00000001",
+    "event_type": "facility_expansion",
+    "title": "Bellefield Solar and Energy Storage Farm plans to double PV and storage capacity",
+    "description": "Plans call for doubling Bellefield's 500 MW PV and 500 MW storage capacity, targeted for operation by November 2026, per EIA reporting.",
+    "entities": ["ent_bellefield_00000001", "ent_caiso_00000001"],
+    "sector": "energy_storage",
+    "subsector": "battery_storage",
+    "technology": "photovoltaic",
+    "geography": {"region": "united_states", "country": "US"},
+    "capacity": {"value": 500, "unit": "MW"},
+    "event_date": "2026-11-01T00:00:00Z",
+    "source_signal_ids": ["sig_eia_battery_storage_00000001"],
+    "confidence": 0.75,
+    "reasoning_summary": "Derived directly from EIA's description of Bellefield's planned capacity doubling; corroborated by the AES project page referenced in the source article.",
+    "created_at": "2026-09-03T00:00:00Z"
+  }
+]

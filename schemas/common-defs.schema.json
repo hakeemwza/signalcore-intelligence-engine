@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common-defs.schema.json",
+  "title": "Common Definitions",
+  "description": "Shared type definitions intended for future reuse by classification.schema.json, energy-entity.schema.json, and energy-event.schema.json. Centralizing these avoids the same concept (geography, money, sector, etc.) drifting into inconsistent shapes across schemas. NOTE: as of this file's creation, no other schema references this file yet — wiring $refs into consumer schemas is a separate, later task.",
+
+  "$defs": {
+
+    "iso_country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 country code (e.g. 'US', 'GB', 'CN', 'IN')."
+    },
+
+    "iso_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code (e.g. 'USD', 'EUR')."
+    },
+
+    "geography": {
+      "type": "object",
+      "description": "Location context for a signal, entity, or event. 'region' carries a coarse grouping; 'country' (ISO 3166-1 alpha-2) carries precise country-level identity where known. The two are complementary, not redundant: e.g. the United Kingdom MVP market is represented as region='united_kingdom' with country='GB'; a general European signal with no single-country attribution is region='europe' with no country set.",
+      "properties": {
+        "region": {
+          "type": "string",
+          "description": "Coarse geographic grouping. The single-country values (united_states, united_kingdom, china, india) exist because the Signalcore Energy Intelligence Architecture's MVP scope (Section 18) names these four countries individually as initial markets, alongside the multi-country groupings europe, middle_east, and africa, which are also named as initial markets. north_america, latin_america, asia_pacific, and global are retained as broader catch-all groupings for geography outside the seven named MVP markets; they are not derived from an invented global ontology, only preserved from the originally supplied definition for that purpose.",
+          "enum": [
+            "united_states",
+            "europe",
+            "united_kingdom",
+            "china",
+            "india",
+            "middle_east",
+            "africa",
+            "north_america",
+            "latin_america",
+            "asia_pacific",
+            "global"
+          ]
+        },
+        "country": {
+          "$ref": "#/$defs/iso_country"
+        },
+        "market": {
+          "type": "string",
+          "description": "Named market or grid balancing area, e.g. 'PJM', 'ERCOT', 'NEM'."
+        },
+        "jurisdiction": {
+          "type": "string",
+          "description": "Regulatory/legal jurisdiction if narrower than country, e.g. a US state or EU member state."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "money": {
+      "type": "object",
+      "description": "A financial amount with an explicit currency. Never use a bare number for money.",
+      "required": ["value", "currency"],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "currency": {
+          "$ref": "#/$defs/iso_currency"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "quantity": {
+      "type": "object",
+      "description": "A physical quantity with an explicit unit. Never use a bare number for capacity/volume.",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "kW", "MW", "GW", "TW",
+            "kWh", "MWh", "GWh", "TWh",
+            "bbl_per_day", "mcf_per_day", "bcm_per_year",
+            "tonnes", "tonnes_per_year", "mtpa"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "sector": {
+      "type": "string",
+      "description": "Top-level energy sector taxonomy. This enum is required to match schemas/energy-taxonomy.json's 'sectors' controlled vocabulary exactly, since that file is the repository's existing authoritative source for sector-level terms. Subsector and technology-level terms (e.g. solar, wind, battery_storage, grid_transmission) belong in the separate subsector/technology fields already present in classification.schema.json and energy-event.schema.json, not in this definition.",
+      "enum": [
+        "power",
+        "oil_and_gas",
+        "renewables",
+        "nuclear",
+        "energy_storage",
+        "hydrogen",
+        "energy_infrastructure",
+        "energy_technology"
+      ]
+    },
+
+    "identifier": {
+      "type": "object",
+      "description": "A single external identifier for an entity (ticker, LEI, DUNS, etc.).",
+      "required": ["type", "value"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "ticker",
+            "lei",
+            "duns",
+            "cik",
+            "isin",
+            "permid",
+            "internal_id",
+            "other"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

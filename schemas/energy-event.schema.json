@@ -68,7 +68,7 @@
     },
 
     "sector": {
-      "type": "string"
+      "$ref": "common-defs.schema.json#/$defs/sector"
     },
 
     "subsector": {
@@ -80,63 +80,36 @@
     },
 
     "geography": {
-      "type": "object",
-      "properties": {
-        "region": {
-          "type": "string"
-        },
-        "country": {
-          "type": "string"
-        },
-        "market": {
-          "type": "string"
-        },
-        "jurisdiction": {
-          "type": "string"
-        }
-      }
+      "$ref": "common-defs.schema.json#/$defs/geography"
     },
 
     "capacity": {
-      "type": "object",
-      "properties": {
-        "value": {
-          "type": "number"
-        },
-        "unit": {
-          "type": "string"
-        }
-      }
+      "$ref": "common-defs.schema.json#/$defs/quantity"
     },
 
     "financial_value": {
-      "type": "object",
-      "properties": {
-        "value": {
-          "type": "number"
-        },
-        "currency": {
-          "type": "string"
-        }
-      }
+      "$ref": "common-defs.schema.json#/$defs/money"
     },
 
     "event_date": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "When the event itself occurred/was announced in the real world (occurrence time), as distinct from 'created_at' below (when this Event record was created in the system)."
     },
 
     "source_signal_ids": {
       "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "description": "IDs of the Signal(s) (signal_id values from signal.schema.json) this Event was derived from -- the lineage trail back to source. Distinct from 'confidence': the number of supporting signals does not itself define the confidence value."
     },
 
     "confidence": {
       "type": "number",
       "minimum": 0,
-      "maximum": 1
+      "maximum": 1,
+      "description": "Confidence that this Event was correctly extracted/classified from its source signal(s) -- not a measure of the event's business importance, financial impact, or strategic value."
     },
 
     "reasoning_summary": {
@@ -145,8 +118,11 @@
 
     "created_at": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "description": "When this Event record was created in the system (record creation time), as distinct from 'event_date' above (when the event itself occurred)."
     }
 
-  }
+  },
+
+  "additionalProperties": false
 }
